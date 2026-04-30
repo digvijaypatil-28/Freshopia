@@ -13,7 +13,7 @@ interface CartDrawerProps {
   onCheckout: () => void;
 }
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, cart, onRemove, onUpdateQuantity, onCheckout }) => {
   const [billing, setBilling] = useState<BillingBreakdown | null>(null);

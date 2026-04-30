@@ -11,7 +11,7 @@ import CheckoutModal from './components/ui/CheckoutModal';
 import OrderSuccessModal from './components/ui/OrderSuccessModal';
 import { useAuth } from './context/AuthContext';
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 const App: React.FC = () => {
   const { login, logout, token, user } = useAuth();

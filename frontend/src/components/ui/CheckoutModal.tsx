@@ -12,7 +12,7 @@ interface CheckoutModalProps {
   onSuccess: (orderId: string) => void;
 }
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, cart, onSuccess }) => {
   const { token } = useAuth();

@@ -12,6 +12,7 @@ interface AuthContextProps {
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(localStorage.getItem('freshopia_token'));
@@ -19,7 +20,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (username: string, password: string) => {
     try {
-      const res = await axios.post('http://localhost:8000/auth/login', {
+      const res = await axios.post(`${API_BASE}/auth/login`, {
         username,
         password,
       });
@@ -35,7 +36,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const register = async (username: string, password: string) => {
     try {
-      const res = await axios.post('http://localhost:8000/auth/register', {
+      const res = await axios.post(`${API_BASE}/auth/register`, {
         username,
         password,
       });

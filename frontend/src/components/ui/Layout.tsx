@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBasket, Search, MapPin, ChevronDown, Bell, LayoutGrid, Leaf, Coffee, Nut, Flame, Star, Sparkles } from 'lucide-react';
+import { ShoppingBasket, Search, MapPin, ChevronDown, LayoutGrid, Leaf, Coffee, Nut, Flame, Star, Sparkles } from 'lucide-react';
 import type { Category } from '../../types';
 
 interface LayoutProps {

@@ -14,7 +14,7 @@ import { useAuth } from './context/AuthContext';
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 const App: React.FC = () => {
-  const { login, logout, token, user } = useAuth();
+  const { logout, token, user } = useAuth();
   const isAuthenticated = !!token;
   const [loginOpen, setLoginOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
